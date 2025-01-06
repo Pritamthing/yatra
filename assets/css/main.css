@@ -82,7 +82,7 @@
     left: 25px;
   }
   .align-items-end {
-    margin-right: 30px;
+    margin-right: 20px;
   }
 }
 /* Smooth scroll */
@@ -467,10 +467,10 @@ h6 {
     display: block;
   }
   .brand-logo {
-    margin-left: 50px;
+    margin-left: 30px;
   }
   .align-items-end {
-    margin-right: 30px;
+    margin-right: 20px;
   }
 }
 
