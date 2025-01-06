@@ -1,10 +1,4 @@
-/**
- * Template Name: Bootslander
- * Template URL: https://bootstrapmade.com/bootslander-free-bootstrap-landing-page-template/
- * Updated: Aug 07 2024 with Bootstrap v5.3.3
- * Author: BootstrapMade.com
- * License: https://bootstrapmade.com/license/
- */
+/** main JS file */
 
 (function () {
   "use strict";
@@ -181,7 +175,6 @@
       let section = document.querySelector(navmenulink.hash);
       if (!section) return;
       let position = window.scrollY + 10;
-      console.log("position: ", position);
       if (
         position >= section.offsetTop &&
         position <= section.offsetTop + section.offsetHeight
