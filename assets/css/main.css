@@ -721,7 +721,7 @@ section,
 .section {
   color: var(--default-color);
   background-color: var(--background-color);
-  padding: 10px 0;
+  padding: 40px 0;
   scroll-margin-top: 63px;
   overflow: clip;
 }
@@ -733,6 +733,13 @@ section,
   }
 }
 
+.bg-info {
+  background-color: #000000 !important;
+}
+.planes-container {
+  align-items: end !important;
+  justify-content: space-around !important;
+}
 /*--------------------------------------------------------------
 # Global Section Titles
 --------------------------------------------------------------*/
