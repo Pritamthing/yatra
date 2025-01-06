@@ -211,3 +211,59 @@ $(".header-carousel").owlCarousel({
     '<i class="bi bi-chevron-right"></i>',
   ],
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const isProd = false;
+  //localStorage for testing cookies in local machine for local files with file://
+  if (!isProd) {
+    // Check if cookies have already been accepted
+    if (!localStorage.getItem("cookie")) {
+      if (localStorage.getItem("deCookie")) {
+        return;
+      }
+      $(".cookie-banner").css("display", "block");
+    }
+  } else {
+    // Check if cookies have already been accepted
+    if (!getCookie("cookie")) {
+      if (getCookie("deCookie")) {
+        return;
+      }
+      $(".cookie-banner").css("display", "block");
+    }
+  }
+
+  $(".accept").on("click", () => {
+    $(".cookie-banner").css("display", "none");
+    setCookie("cookie", true, 30, isProd);
+  });
+  $(".decline").on("click", () => {
+    $(".cookie-banner").css("display", "none");
+    setCookie("deCookie", true, 30, isProd);
+  });
+});
+setCookie = (cookieName, cookieVal, expDays, isProd = false) => {
+  let date = new Date();
+  date.setTime(date.getTime() + expDays * 24 * 3600 * 1000);
+  const expires = "expires=" + date.toUTCString();
+  const secure = isProd ? "; Secure; SameSite=Strict" : "";
+  if (isProd) {
+    document.cookie = `${cookieName}=${cookieVal}; ${expires}; path=/ ${secure}`;
+  } else {
+    localStorage.setItem(cookieName, true);
+    localStorage.setItem(
+      "cookies",
+      cookieName + "=" + cookieVal + "; " + expires + "; path=/"
+    );
+  }
+};
+getCookie = (cName) => {
+  const name = cName + "=";
+  const cDecoded = decodeURIComponent(document.cookie);
+  const cArr = cDecoded.split(";");
+  let value;
+  cArr.forEach((val) => {
+    if (val.indexOf(name) === 0) value = val.substring(name.length);
+  });
+  return value;
+};

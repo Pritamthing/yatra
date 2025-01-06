@@ -9,21 +9,21 @@
 
 /* Global Colors */
 :root {
-  --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: #444444; /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #6d0ff2; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: #5b09ce; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
-  --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
-  --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
+  --background-color: #ffffff;
+  --default-color: #444444;
+  --heading-color: #6d0ff2;
+  --accent-color: #5b09ce;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
 }
 
 :root {
-  --nav-color: #ffffff; /* The default color of the main navmenu links */
-  --nav-hover-color: #ffffff; /* Applied to main navmenu links when they are hovered over or active */
-  --nav-mobile-background-color: #ffffff; /* Used as the background color for mobile navigation menu */
-  --nav-dropdown-background-color: #ffffff; /* Used as the background color for dropdown items that appear when hovering over primary navigation items */
-  --nav-dropdown-color: #444444; /* Used for navigation links of the dropdown items in the navigation menu. */
-  --nav-dropdown-hover-color: #1acc8d; /* Similar to --nav-hover-color, this color is applied to dropdown navigation links when they are hovered over. */
+  --nav-color: #ffffff;
+  --nav-hover-color: #ffffff;
+  --nav-mobile-background-color: #ffffff;
+  --nav-dropdown-background-color: #ffffff;
+  --nav-dropdown-color: #444444;
+  --nav-dropdown-hover-color: #1acc8d;
 }
 
 .light-background {
@@ -1360,4 +1360,58 @@ section,
 
 .contact .php-email-form button[type="submit"]:hover {
   background: color-mix(in srgb, var(--accent-color), transparent 25%);
+}
+
+/*------------------------------------------------------
+# Cookies Banner styles
+--------------------------------------------------------------
+ */
+
+.cookie-banner {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  border-top: 1px solid #ddd;
+  padding: 25px;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 99999;
+  display: none;
+}
+.cookie-banner h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.cookie-banner p {
+  margin: 0 0 15px;
+  line-height: 1.5;
+}
+.cookie-banner a {
+  color: #007bff;
+  text-decoration: none;
+}
+.cookie-banner a:hover {
+  text-decoration: underline;
+}
+.cookie-banner .buttons {
+  display: flex;
+  gap: 10px;
+}
+.cookie-banner button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.cookie-banner .accept {
+  background-color: #dc3545;
+  color: #fff;
+}
+.cookie-banner .decline {
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  background: none;
 }
