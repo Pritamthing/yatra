@@ -250,8 +250,8 @@ setCookie = (cookieName, cookieVal, expDays, isProd = false) => {
     );
   }
 };
-getCookie = (cName) => {
-  const name = cName + "=";
+getCookie = (cookieName) => {
+  const name = cookieName + "=";
   const cDecoded = decodeURIComponent(document.cookie);
   const cArr = cDecoded.split(";");
   let value;
