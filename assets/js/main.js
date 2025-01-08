@@ -206,7 +206,7 @@ $(".header-carousel").owlCarousel({
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  const isProd = true;
+  const isProd = false;
   //localStorage for testing cookies in local machine for local files with file://
   if (!isProd) {
     // Check if cookies have already been accepted

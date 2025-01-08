@@ -110,18 +110,19 @@
 
   <header id="header" class="header d-flex align-items-center fixed-top header-footer-bg">
     <div class="brand-logo">
-      <a href="#home" class="logo d-flex align-items-center">
-        <img src="assets/images/EclipsoAirWhite.png" alt="" class="hero-bg">
+      <a href="#" class="logo d-flex align-items-center">
+        <img src="assets/images/EclipsoAirBlack.svg" alt="" class="hero-bg">
       </a>
     </div>
     <div class="container-fluid container-xl position-relative d-flex align-items-end justify-content-between">
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#" class="active">Home</a></li>
           <li><a href="#aboutus">About Us </a></li>
           <li><a href="#services">Our Service</a></li>
           <li><a href="#planes">Our Planes</a></li>
           <li><a href="#teams">Management Team</a></li>
+          <li><a href="https://www.bbc.com/news" target="_blank">News</a></li>
           <li><a href="#contact">Contact Us</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -132,9 +133,9 @@
 
   <main class="main">
     <!-- Hero Section -->
-    <section id="home" class="hero home-section section light-background">
+    <section id="#" class="hero home-section section light-background">
       <!-- background image for home page -->
-      <img src="assets/images/background.jpg" alt="" class="hero-bg">
+      <img src="assets/images/EclipsoAirBlack.svg" alt="" class="hero-bg">
 
       <div class="container">
         <div class="row g-0 align-items-center flex-column-reverse flex-md-row">
@@ -143,24 +144,18 @@
             </h1>
             <h5 class="animated fadeIn mb-4 pb-2">
               The Unique Private Airline.</h5>
-            <div class="d-flex">
-              <a href="#aboutus" class="btn-get-started">Get Started</a>
-              <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8"
-                class="glightbox btn-watch-video d-flex align-items-center"><i class="bi bi-play-circle"></i><span>Watch
-                  Video</span></a>
+            <div class="d-flex home-btns">
+              <a href="#aboutus" class="btn-get-started">Become a Member</a>
+              <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" target="_blank"
+                class="d-flex align-items-center btn-get-started"><span><i class="bi bi-airplane-fill"></i>Book a
+                  Flight</span></a>
             </div>
           </div>
 
           <div class="col-md-6 animated fadeIn">
             <div class="owl-carousel header-carousel">
               <div class="owl-carousel-item">
-                <img class="img-fluid" src="assets/images/flying.png" alt="">
-              </div>
-              <div class="owl-carousel-item">
                 <img class="img-fluid" src="assets/images/cessna_208_grand_caravan.png" alt="">
-              </div>
-              <div class="owl-carousel-item">
-                <img class="img-fluid" src="assets/images/out-fit-1.png" alt="">
               </div>
             </div>
           </div>
@@ -195,7 +190,8 @@
             <h1 class="mb-3">Our Services</h1>
             <h4 class="mb-5">Your Gateway to Exclusive Travel</h4>
             <p class="text-start">
-              EclipsoAir isn’t just a private airline; it’s a redefinition of what air travel should be. Combining
+              EclipsoAir isn’t just a private airline; it’s a redefinition of how private air travel should be.
+              Combining
               unmatched
               luxury, personalized service, and cutting-edge safety standards, we offer a flight experience that is as
               unique as
@@ -211,7 +207,7 @@
               convenience are paramount. At EclipsoAir, the skies are yours to command.
             </p>
           </div>
-          <div class="row g-4">
+          <div class="row g-4 our-services">
             <div class="col-lg-12 col-md-4" data-aos="fade-up" data-aos-delay="100">
               <div class="card shadow-lg border-0">
                 <div class="card-header bg-info text-white d-flex align-items-center">
@@ -222,16 +218,22 @@
                     <ol>
                       <li>
                         <p style="font-size: 1rem;"> We ask for a subscription of £36,000 which allocates you 45 tickets
+                          that are then converted to boarding passes
                         </p>
                       </li>
                       <li>
-                        <p style="font-size: 1rem;">Members can be Corporates, Individuals or Families</p>
+                        <p style="font-size: 1rem;">Members can be Corporates, Individuals or Families. Corporates can
+                          allocate seats to employess</p>
                       </li>
                       <li>
                         <p style="font-size: 1rem;">The flight you wish can either be a regular flight, or private
                           charter, or
                           an on demand
                           package</p>
+                      </li>
+                      <li>
+                        <p style="font-size: 1rem;">Every member will be issued an EclipsoAir blackcard for access to
+                          all private lounges & facilities</p>
                       </li>
                     </ol>
                   </blockquote>
@@ -287,7 +289,8 @@
               <div class="cat-item d-block bg-light text-center rounded p-3">
                 <div class="rounded p-4">
                   <div class="icon mb-3">
-                    <img class="img-fluid" src="assets/images/services/individuals.jpg" alt="Icon">
+                    <img class="img-fluid" src="assets/images/services/cessna_208_grand_caravan.png" alt="Icon"
+                      style="height: 330px;">
                   </div>
                   <h4>Individual Membership</h4>
                   <div class="text-start">
@@ -303,6 +306,11 @@
                     </p>
                   </div>
                 </div>
+              </div>
+            </div>
+            <div class="col-md-12">
+              <div class="d-flex register-now">
+                <a href="#" class="btn-get-started">Register Now</a>
               </div>
             </div>
             <!-- /* On demad */ -->
@@ -341,7 +349,6 @@
                           <th scope="col">P4</th>
                           <th scope="col">P5</th>
                           <th scope="col">P6</th>
-                          <th scope="col">Revenue($)</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -353,7 +360,6 @@
                           <td></td>
                           <td></td>
                           <td></td>
-                          <td>0</td>
                         </tr>
                         <tr>
                           <td>1</td>
@@ -363,7 +369,6 @@
                           <td></td>
                           <td></td>
                           <td></td>
-                          <td>1500</td>
                         </tr>
                         <tr>
                           <td>2</td>
@@ -373,7 +378,6 @@
                           <td></td>
                           <td></td>
                           <td></td>
-                          <td>1800</td>
                         </tr>
                         <tr>
                           <td>3</td>
@@ -383,7 +387,6 @@
                           <td></td>
                           <td></td>
                           <td></td>
-                          <td>1575</td>
                         </tr>
                         <tr>
                           <td>4</td>
@@ -393,7 +396,6 @@
                           <td>975</td>
                           <td></td>
                           <td></td>
-                          <td>3000</td>
                         </tr>
                         <tr>
                           <td>5</td>
@@ -403,7 +405,6 @@
                           <td>825</td>
                           <td>975</td>
                           <td></td>
-                          <td>3375</td>
                         </tr>
                         <tr>
                           <td>6</td>
@@ -413,7 +414,6 @@
                           <td>675</td>
                           <td>825</td>
                           <td>975</td>
-                          <td>3600</td>
                         </tr>
                       </tbody>
                     </table>
@@ -556,8 +556,8 @@
           <div class="col-md-6 p-5 mt-lg-5" data-aos="fade-up" data-aos-delay="100">
             <div>
               <table style="width: 100%;">
-                <tbody class="p-5">
-                  <tr class="mb-5">
+                <tbody class="p-5 table-highlight-body">
+                  <tr class="mb-5 table-highlight">
                     <td><strong>Cessna Caravan 208</strong></td>
                     <td>1,325kg</td>
                   </tr>
@@ -618,14 +618,21 @@
                   <li><span class="highlight">Financial Management:</span> Driving sustainable growth and ensuring the
                     financial
                     stability of the airline.</li>
-                  <li><span class="highlight">Marketing & Sales:</span> Building brand awareness and driving revenue
+                  <li><span class="highlight">Sales & Marketing:</span> Building brand awareness and driving revenue
                     through
                     strategic
                     marketing campaigns.</li>
                   <li><span class="highlight">Technology & Innovation:</span> Embracing cutting-edge technology to
                     enhance
                     the travel
-                    experience and streamline operations.</li>
+                    experience and streamline operations including AI.</li>
+                  <li>
+                    <span class="highlight">News & Events:</span> Stay informed about our latest milestones,
+                    partnerships, and exciting
+                    announcements. From the launch of new destinations to exclusive events and community initiatives,
+                    EclipsoAir is always
+                    on the move to redefine private aviation.
+                  </li>
                 </ol>
               </div>
             </div>
@@ -753,7 +760,7 @@
                 </p>
               </li>
             </ol>
-            <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+            <!-- <a href="#" class="read-more"><span>Read More</span><i class="bi bi-arrow-right"></i></a> -->
           </div>
 
           <div class="col-xl-7">
@@ -885,9 +892,7 @@
                 <i class="faq-icon bi bi-question-circle"></i>
                 <h3>Can I book a shared flight?</h3>
                 <div class="faq-content">
-                  <p>Yes, when chartering a flight, you can choose to share the flight with other passengers. If more
-                    passengers book,
-                    the ticket prices will automatically discount based on the number of people.</p>
+                  <p>Yes, use our on demand or membership solution.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
@@ -1063,7 +1068,7 @@
     <div class="container footer-top">
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
-          <a href="#home" class="logo d-flex align-items-center">
+          <a href="#" class="logo d-flex align-items-center">
             <span class="sitename">EclipsoAir</span>
           </a>
           <div class="footer-contact pt-3">
@@ -1083,12 +1088,15 @@
         <div class="col-lg-2 col-md-3 footer-links">
           <h4 style="color: white;">Useful Links</h4>
           <ul>
-            <li><a href="#home">Home</a></li>
+            <li><a href="#">Home</a></li>
             <li><a href="#aboutus">About Us</a></li>
             <li><a href="#services">Our Services</a></li>
             <li><a href="#planes">Our Planes</a></li>
             <li><a href="#">Terms of service</a></li>
             <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">News Including Weather</a></li>
+            <li><a href="#">Fligth Information/Disruption</a></li>
+
           </ul>
         </div>
 
