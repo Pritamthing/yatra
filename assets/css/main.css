@@ -84,6 +84,13 @@
   .align-items-end {
     margin-right: 20px;
   }
+  .table-bordered {
+    font-size: 9px;
+  }
+  .p-5 {
+    padding: 3px !important;
+    font-size: 8px;
+  }
 }
 /* Smooth scroll */
 :root {
@@ -909,9 +916,8 @@ section,
     margin-bottom: 30px;
   }
 
-  .hero .btn-get-started,
-  .hero .btn-watch-video {
-    font-size: 13px;
+  .hero .btn-get-started {
+    font-size: 10px;
   }
 }
 
