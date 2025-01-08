@@ -23,7 +23,7 @@
   --nav-mobile-background-color: #ffffff;
   --nav-dropdown-background-color: #ffffff;
   --nav-dropdown-color: #444444;
-  --nav-dropdown-hover-color: #1acc8d;
+  --nav-dropdown-hover-color: rgb(14, 12, 12);
 }
 
 .light-background {
