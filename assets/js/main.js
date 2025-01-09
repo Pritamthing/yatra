@@ -260,3 +260,95 @@ getCookie = (cookieName) => {
   });
   return value;
 };
+
+let forms = document.querySelectorAll(".email-form");
+forms.forEach(function (e) {
+  e.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    let thisForm = this;
+
+    let recaptcha = thisForm.getAttribute("data-recaptcha-site-key");
+    thisForm.querySelector(".loading").classList.add("d-block");
+    thisForm.querySelector(".error-message").classList.remove("d-block");
+    thisForm.querySelector(".sent-message").classList.remove("d-block");
+
+    let formData = new FormData(thisForm);
+
+    if (recaptcha) {
+      if (typeof grecaptcha !== "undefined") {
+        grecaptcha.ready(function () {
+          try {
+            grecaptcha
+              .execute(recaptcha, { action: "php_email_form_submit" })
+              .then((token) => {
+                formData.set("recaptcha-response", token);
+                php_email_form_submit(thisForm, action, formData);
+              });
+          } catch (error) {
+            displayError(thisForm, error);
+          }
+        });
+      } else {
+        displayError(
+          thisForm,
+          "The reCaptcha javascript API url is not loaded!"
+        );
+      }
+    } else {
+      email_form_submit(thisForm, formData);
+    }
+  });
+});
+
+function email_form_submit(thisForm, formData) {
+  if (!$("#emailPublicKey").val()) {
+    alert("no public key is provided");
+  }
+  emailjs.init({
+    publicKey: $("#emailPublicKey").val(),
+  });
+  const EMAIL_SERVICE_ID = $("#serviceId").val();
+  let EMAIL_TEMPLATE_ID = $("#templateId").val();
+  if (thisForm.id === "subscription") {
+    EMAIL_TEMPLATE_ID = $("#subTemplateId").val();
+  }
+  const templateParams = {
+    subject: formData.get("subject"),
+    name: formData.get("name"),
+    message: formData.get("message"),
+    email: formData.get("email"),
+  };
+  var data = {
+    service_id: EMAIL_SERVICE_ID,
+    template_id: EMAIL_TEMPLATE_ID,
+    user_id: $("#emailPublicKey").val(),
+    template_params: templateParams,
+  };
+
+  $.ajax("https://api.emailjs.com/api/v1.0/email/send", {
+    type: "POST",
+    data: JSON.stringify(data),
+    contentType: "application/json",
+  })
+    .done(function (data) {
+      thisForm.querySelector(".loading").classList.remove("d-block");
+      if (data.trim() == "OK") {
+        thisForm.querySelector(".sent-message").classList.add("d-block");
+        thisForm.reset();
+      } else {
+        throw new Error(
+          data ? data : "Form submission failed and no error message returned"
+        );
+      }
+    })
+    .catch((error) => {
+      displayError(thisForm, error);
+    });
+}
+
+function displayError(thisForm, error) {
+  thisForm.querySelector(".loading").classList.remove("d-block");
+  thisForm.querySelector(".error-message").innerHTML = error;
+  thisForm.querySelector(".error-message").classList.add("d-block");
+}

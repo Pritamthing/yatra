@@ -73,6 +73,11 @@
 </head>
 
 <body class="index-page">
+  <input type="hidden" name="templateId" id="templateId" value="template_bdu9ryi">
+  <input type="hidden" name="serviceId" id="serviceId" value="service_den55wq">
+  <input type="hidden" name="emailPublicKey" id="emailPublicKey" value="Gy80pjTvWbh_8pAe6">
+  <input type="hidden" name="subTemplateId" id="subTemplateId" value="template_c7x0wbr">
+
   <!-- cookie banner start -->
   <div class="cookie-banner">
     <h2>About cookies</h2>
@@ -111,7 +116,7 @@
   <header id="header" class="header d-flex align-items-center fixed-top header-footer-bg">
     <div class="brand-logo">
       <a href="#" class="logo d-flex align-items-center">
-        <img src="assets/images/EclipsoAirBlack.svg" alt="" class="hero-bg">
+        <img src="assets/images/EclipsoAirWhite.png" alt="" class="hero-bg">
       </a>
     </div>
     <div class="container-fluid container-xl position-relative d-flex align-items-end justify-content-between">
@@ -244,7 +249,7 @@
               <div class="cat-item d-block bg-light text-center rounded p-3">
                 <div class="rounded p-4">
                   <div class="icon mb-3">
-                    <img class="img-fluid" src="assets/images/services/corporate.png" alt="Icon">
+                    <img class="img-fluid" src="assets/images/services/corporate-new.png" alt="Icon">
                   </div>
                   <h4>Corporate Membership</h4>
                   <div class="text-start">
@@ -288,8 +293,7 @@
               <div class="cat-item d-block bg-light text-center rounded p-3">
                 <div class="rounded p-4">
                   <div class="icon mb-3">
-                    <img class="img-fluid" src="assets/images/services/cessna_208_grand_caravan.png" alt="Icon"
-                      style="height: 330px;">
+                    <img class="img-fluid" src="assets/images/services/caravan_flying.png" alt="Icon">
                   </div>
                   <h4>Individual Membership</h4>
                   <div class="text-start">
@@ -529,8 +533,8 @@
                 <img class="img-fluid" src="assets/images/cessna_208_grand_caravan.png" alt="">
               </div>
               <div class="planes">
-                <p><strong>An example of our Fit out</strong></p>
-                <img class="img-fluid" src="assets/images/out-fit.png" alt="">
+                <p><strong>Audio Panel</strong></p>
+                <img class="img-fluid" src="assets/images/caravan-audio-panle-new.jpg" alt="">
                 <!-- <p>
                   We chose this plane to maximise operational efficiency and because it is the most environmentally
                   friendly
@@ -804,6 +808,17 @@
           </div>
 
         </div>
+        <div class="row align-items-xl-center gy-5 mb-4">
+          <div style="margin-top: 110px;">
+            <h3 class="mb-1">Some of our highlights</h3>
+          </div>
+          <div class="pic"><img src="assets/images/ambiance-BAR-OSCAR-CHEMINEE---copie.jpg" class="img-fluid" alt="">
+          </div>
+          <div class="pic"><img src="assets/images/lounge.jpg" class="img-fluid" alt=""></div>
+          <div class="pic"><img src="assets/images/tea-coffee.jpg" class="img-fluid" alt=""></div>
+          <div class="pic"><img src="assets/images/wine.jpg" class="img-fluid" alt=""></div>
+          <div class="pic"><img src="assets/images/beers.jpg" class="img-fluid" alt=""></div>
+        </div>
       </div>
 
     </section>
@@ -995,12 +1010,12 @@
 
         <div class="row gy-4">
 
-          <div class="col-lg-4">
+          <div class="col-lg-6">
             <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
               <i class="bi bi-geo-alt flex-shrink-0"></i>
               <div>
                 <h3>Address</h3>
-                <p>A108 Adam Street, New York, NY 535022</p>
+                <p>EclipsoAir, L'Avenue de la Commune, St. Peter, Jersey, JE3 7BY</p>
               </div>
             </div>
 
@@ -1008,39 +1023,52 @@
               <i class="bi bi-telephone flex-shrink-0"></i>
               <div>
                 <h3>Call Us</h3>
-                <p>+1 5589 55488 55</p>
+                <a href="tel:+44 1534 496496" class="btn btn-block btn-rounded">Jersey office +44
+                  1534 496496</a>
+                <a href="tel:+44 1252 553020" class="btn btn-block btn-rounded">Charter +44 1252
+                  553020</a>
+                <a href="tel:+44 1534 496496" class="btn btn-block btn-rounded">Aircraft management
+                  +44 1534 496496</a>
+                <a href="tel:+44 1252 553050" class="btn btn-block btn-rounded">AOG
+                  +44 1252
+                  553050</a>
               </div>
             </div>
 
-            <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+            <div class="info-item d-flex our-services" data-aos="fade-up" data-aos-delay="400">
               <i class="bi bi-envelope flex-shrink-0"></i>
               <div>
                 <h3>Email Us</h3>
-                <p>info@eclipsoair.com</p>
+                <div class="square-buttons">
+                  <a href="mailto:info@eclipsoair.com" class="btn btn-get-started">Email
+                    the Team</a>
+                  <a href="https://gamaaviation.com/services/aircraft-maintenance/aog/aog-assist/"
+                    class="btn btn-get-started">Register Now</a>
+                </div>
               </div>
             </div>
 
           </div>
 
-          <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up"
-              data-aos-delay="200">
+          <div class="col-lg-6">
+            <form class="email-form" data-aos="fade-up" data-aos-delay="200" id="sendmessage">
               <div class="row gy-4">
 
                 <div class="col-md-6">
-                  <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  <input type="text" name="name" id="name" class="form-control" placeholder="Your Name" required="">
                 </div>
 
                 <div class="col-md-6 ">
-                  <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required="">
                 </div>
 
                 <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required="">
                 </div>
 
                 <div class="col-md-12">
-                  <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  <textarea class="form-control" name="message" id="message" rows="6" placeholder="Message"
+                    required=""></textarea>
                 </div>
 
                 <div class="col-md-12 text-center">
@@ -1052,8 +1080,8 @@
 
               </div>
             </form>
-          </div><!-- End Contact Form -->
-
+          </div>
+          <!-- End Contact Form -->
         </div>
 
       </div>
@@ -1102,7 +1130,7 @@
         <div class="col-lg-4 col-md-12 footer-newsletter">
           <h4 style="color: white;">Our Newsletter</h4>
           <p>Subscribe to our newsletter and receive the latest news about our services!</p>
-          <form action="forms/newsletter.php" method="post" class="php-email-form">
+          <form class="email-form" id="subscription">
             <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
             <div class="loading">Loading</div>
             <div class="error-message"></div>
@@ -1130,7 +1158,6 @@
   <!-- Vendor JS Files -->
   <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -1138,8 +1165,8 @@
   <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
   <!-- Main JS File -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <script src="assets/js/main.js"></script>
-
 </body>
 
 </html>
