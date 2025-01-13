@@ -352,3 +352,29 @@ function displayError(thisForm, error) {
   thisForm.querySelector(".error-message").innerHTML = error;
   thisForm.querySelector(".error-message").classList.add("d-block");
 }
+
+/**
+ * Redirect to home page
+ * @param {*} elementId
+ * @param {*} redirectUrl
+ */
+function handleBBCNewsClick(elementId, redirectUrl) {
+  document.getElementById(elementId).addEventListener("click", function () {
+    console.log("indexurl->" + indexUrl);
+    const bbcWindow = window.open("https://www.bbc.com/news", "_blank");
+    const checkWindowClosed = setInterval(function () {
+      if (bbcWindow.closed) {
+        clearInterval(checkWindowClosed);
+        // Redirect to home page
+        window.location.href = redirectUrl;
+      }
+    }, 500); // Check every 500 milliseconds
+  });
+}
+
+//redirect URL or home page
+const redirectUrl = "https://eclipsoair-limited.github.io/eclipso-air-website";
+const indexUrl = window.origin;
+// Attach the event listeners to bothe News and BBC elements
+handleBBCNewsClick("bbc_news", redirectUrl);
+handleBBCNewsClick("bbc_news_footer", redirectUrl);
