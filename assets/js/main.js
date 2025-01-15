@@ -326,6 +326,8 @@ function email_form_submit(thisForm, formData) {
     name: formData.get("name"),
     message: formData.get("message"),
     email: formData.get("email"),
+    from_name: formData.get("name"),
+    from_email: formData.get("email"),
   };
   var data = {
     service_id: EMAIL_SERVICE_ID,
@@ -367,16 +369,40 @@ function displayError(thisForm, error) {
  * @param {*} redirectUrl
  */
 function handleBBCNewsClick(elementId, redirectUrl) {
-  document.getElementById(elementId).addEventListener("click", function () {
-    console.log("redirectUrl->" + redirectUrl);
-    const bbcWindow = window.open("https://www.bbc.com/news", "_blank");
-    const checkWindowClosed = setInterval(function () {
-      if (bbcWindow.closed) {
-        clearInterval(checkWindowClosed);
-        // Redirect to home page
-        window.location.href = redirectUrl;
-        // window.open(redirectUrl, "_blank");
+  const element = document.getElementById(elementId);
+  if (element) {
+    element.addEventListener("click", function () {
+      console.log("Opening BBC News...");
+      const bbcWindow = window.open("https://www.bbc.com/news", "_blank");
+
+      if (bbcWindow) {
+        const checkWindowClosed = setInterval(function () {
+          try {
+            // Check if the BBC window is closed or navigated away
+            if (
+              bbcWindow.closed ||
+              bbcWindow.location.hostname !== "www.bbc.com"
+            ) {
+              clearInterval(checkWindowClosed);
+              console.log(
+                "BBC News window closed or user navigated away. Redirecting..."
+              );
+              window.location.href = redirectUrl;
+            }
+          } catch (error) {
+            // Cross-origin errors occur if the user navigates away
+            console.warn(
+              "Unable to access BBC window location. Assuming user navigated away."
+            );
+            clearInterval(checkWindowClosed);
+            window.location.href = redirectUrl;
+          }
+        }, 500); // Check every 500 milliseconds
+      } else {
+        console.error("Popup blocked! Unable to open BBC News.");
       }
-    }, 500); // Check every 500 milliseconds
-  });
+    });
+  } else {
+    console.error(`Element with ID "${elementId}" not found.`);
+  }
 }
