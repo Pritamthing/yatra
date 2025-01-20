@@ -358,8 +358,12 @@ function email_form_submit(thisForm, formData) {
 }
 
 function displayError(thisForm, error) {
+  const errorMessage =
+    typeof error === "object"
+      ? "Something went wrong! please email info@eclipsoair.com"
+      : error;
   thisForm.querySelector(".loading").classList.remove("d-block");
-  thisForm.querySelector(".error-message").innerHTML = error;
+  thisForm.querySelector(".error-message").innerHTML = errorMessage;
   thisForm.querySelector(".error-message").classList.add("d-block");
 }
 
