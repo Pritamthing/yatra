@@ -49,8 +49,13 @@
 }
 .pic img {
   width: 100%;
+  height: 350px;
+  object-fit: fill;
+}
+.plane-section img {
+  width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: fill;
 }
 .section {
   width: 100%;
