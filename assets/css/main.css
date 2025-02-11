@@ -47,11 +47,19 @@
   /* font-size: 18px; */
   cursor: pointer;
 }
+
 .pic img {
   width: 100%;
-  height: 350px;
+  /* height: auto; */
   object-fit: fill;
 }
+
+.aboutuspic img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
 .plane-section img {
   width: 100%;
   height: 100%;
