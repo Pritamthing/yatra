@@ -1482,3 +1482,19 @@ section,
   color: #dc3545;
   background: none;
 }
+
+.terms-headings {
+  font-size: var(--bs-body-font-size);
+  font-family: 'EB Garamond', serif;;
+}
+.contents p {
+  padding: 5px 0;
+  line-height: 1.6;
+  font-family: Inter, sans-serif;
+}
+
+.contents li {
+  padding: 5px 0;
+  line-height: 1.6;
+  font-family: Inter, sans-serif;
+}
