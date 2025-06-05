@@ -174,14 +174,12 @@
       if (!navmenulink.hash) return;
       let section = document.querySelector(navmenulink.hash);
       if (!section) return;
-      let position = window.scrollY + 10;
-      if (
-        position >= section.offsetTop &&
-        position <= section.offsetTop + section.offsetHeight
-      ) {
-        document
-          .querySelectorAll(".navmenu a.active")
-          .forEach((link) => link.classList.remove("active"));
+      let scrollPosition = window.scrollY + 110;
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+
+      if (scrollPosition >= top && scrollPosition <= bottom) {
+        navmenulinks.forEach(l => l.classList.remove("active"));
         navmenulink.classList.add("active");
       } else {
         navmenulink.classList.remove("active");
@@ -191,19 +189,6 @@
   window.addEventListener("load", navmenuScrollspy);
   document.addEventListener("scroll", navmenuScrollspy);
 })();
-// Header carousel
-$(".header-carousel").owlCarousel({
-  autoplay: true,
-  smartSpeed: 1500,
-  items: 1,
-  dots: true,
-  loop: true,
-  nav: true,
-  navText: [
-    '<i class="bi bi-chevron-left"></i>',
-    '<i class="bi bi-chevron-right"></i>',
-  ],
-});
 
 document.addEventListener("DOMContentLoaded", function () {
   const isProd = true;

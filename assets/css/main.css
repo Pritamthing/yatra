@@ -115,6 +115,9 @@
     padding: 3px !important;
     font-size: 8px;
   }
+  .hero-waves{
+    height: 80px !important;
+  }
 }
 /* Smooth scroll */
 :root {
