@@ -118,6 +118,13 @@
   .hero-waves{
     height: 50px !important;
   }
+  .cookie-banner{
+    font-size: 12px;
+  }
+   .cookie-buttons{
+    flex-direction: column;
+  }
+  
 }
 /* Smooth scroll */
 :root {
@@ -264,6 +271,7 @@ h6 {
   .navmenu > ul > li {
     white-space: nowrap;
     padding: 15px 14px;
+    color:#DBC4FC
   }
 
   .navmenu > ul > li:last-child {
