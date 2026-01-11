@@ -130,49 +130,64 @@
         <img src="assets/images/EclipsoAirWhite.png" alt="" class="hero-bg">
       </a>
     </div>
-    <div class="container-fluid container-xl position-relative d-flex align-items-end justify-content-between">
+    <div class="position-relative d-flex align-items-end justify-content-between navbar-items">
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="#home" class="active">Home</a></li>
-          <li><a href="#aboutus">About Us </a></li>
-          <li><a href="#services">Our Service</a></li>
-          <li><a href="#planes">Our Planes</a></li>
-          <li><a href="#teams">Management Team</a></li>
-          <li class="dropdown"><span>News</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <li><a href="#home" class="active" data-i18n="home.home">Home</a></li>
+          <li><a href="#aboutus" data-i18n="home.about.us">About Us</a></li>
+          <!-- <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#aboutus">About Us </a></li> -->
+          <li><a href="#services" data-i18n="home.services">Our Service</a></li>
+          <li><a href="#planes" data-i18n="home.our.planes">Our Planes</a></li>
+          <li><a href="#teams" data-i18n="home.management.team">Management Team</a></li>
+          <li class="dropdown"><a href="#"><span data-i18n="home.news">News</span> <i
+                class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-            <li class="dropdown"><a href="#"><span>Weather</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-              <ul>
-                <li><a href="https://www.gov.je/weather/" target="_blank">Jersey Weather</a></li>
-                <li><a href="https://www.gov.je/weather/guernsey-forecast/" target="_blank">Guernsey Weather</a></li>
-              </ul>
-            </li>
+              <li class="dropdown"><a href="#"><span data-i18n="home.weather">Weather</span> <i
+                    class="bi bi-chevron-down toggle-dropdown"></i></a>
+                <ul>
+                  <li><a href="https://www.gov.je/weather/" target="_blank" data-i18n="home.jersey.weather">Jersey
+                      Weather</a></li>
+                  <li><a href="https://www.gov.je/weather/guernsey-forecast/" target="_blank"
+                      data-i18n="home.guernsey.weather">Guernsey Weather</a></li>
+                </ul>
               </li>
-              <li><a href="#">Updates & Events</a></li>
-              <li><a id="bbc_news" class="news">BBC News</a></li>
-            </ul>
           </li>
-          <li><a href="#contact">Contact Us</a></li>
-          <li><a href="#faq">FAQ</a></li>
-          <li class="dropdown"><span>Terms & Conditions</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="terms.html" target="_blank">Terms and Conditions of Use</a></li>
-              <li><a href="privacypolicy.html" target="_blank">Data Protection and Privacy Statement</a></li>
-              <li><a href="cookies.html" target="_blank">Cookies Policy</a></li>
-              <li><a href="accesibility.html" target="_blank">Web Accessibility Statement</a></li>
-              <li><a href="contentDisclaimer.html" target="_blank">Website Content Disclaimer</a></li>
-              <li><a href="usagePolicy.html" target="_blank">Website Usage Policy</a></li>
-              <li><a href="slaveryStatement.html" target="_blank">Modern Slavery Statement</a></li>
-              <li><a href="securityGuidance.html" target="_blank">Website Security Guidance</a></li>
-              
-            </ul>
-          </li>
+          <li><a href="#">Updates & Events</a></li>
+          <li><a id="bbc_news" class="news">BBC News</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li class="dropdown"><a href="#"><span>Terms & Conditions</span> <i
+              class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <ul>
+            <li><a href="terms.html" target="_blank">Terms and Conditions of Use</a></li>
+            <li><a href="privacypolicy.html" target="_blank">Data Protection and Privacy Statement</a></li>
+            <li><a href="cookies.html" target="_blank">Cookies Policy</a></li>
+            <li><a href="accesibility.html" target="_blank">Web Accessibility Statement</a></li>
+            <li><a href="contentDisclaimer.html" target="_blank">Website Content Disclaimer</a></li>
+            <li><a href="usagePolicy.html" target="_blank">Website Usage Policy</a></li>
+            <li><a href="slaveryStatement.html" target="_blank">Modern Slavery Statement</a></li>
+            <li><a href="securityGuidance.html" target="_blank">Website Security Guidance</a></li>
+
+          </ul>
+        </li>
+        <li class="dropdown"><a href="#"><span>Language</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <ul>
+            <li><button onclick="changeLanguage('en')">English</button></li>
+            <li><button onclick="changeLanguage('fr')">France</button></li>
+            <li><button onclick="changeLanguage('ar')">EN</button></li>
+
+          </ul>
+        </li>
+        </ul>
+        <i class="mobile-nav-toggle bi bi-list"></i>
       </nav>
     </div>
   </header>
 
-  <main class="main">
+  <main class="main" style="padding-top: 80px;">
     <!-- Hero Section -->
     <section id="home" class="hero home-section section light-background">
       <!-- background image for home page -->
@@ -189,7 +204,8 @@
               Coming Soon!</h2>
             <div class="d-flex home-btns">
               <a href="http://core.eclipsoair.com/register/register" class="btn-get-started">Become a Member</a>
-              <a href="http://core.eclipsoair.com" class="d-flex align-items-center btn-get-started"><span><i class="bi bi-airplane-fill"></i>Book a Flight</span></a>
+              <a href="http://core.eclipsoair.com" class="d-flex align-items-center btn-get-started"><span><i
+                    class="bi bi-airplane-fill"></i>Book a Flight</span></a>
             </div>
           </div>
 
@@ -1171,8 +1187,8 @@
                 <div class="square-buttons">
                   <a href="mailto:info@eclipsoair.com" class="btn btn-get-started mb-3">Email
                     the Team</a>
-                  <a href="http://core.eclipsoair.com/register/register"
-                    class="btn btn-get-started mb-3">Register Now</a>
+                  <a href="http://core.eclipsoair.com/register/register" class="btn btn-get-started mb-3">Register
+                    Now</a>
                 </div>
               </div>
             </div>
@@ -1249,7 +1265,7 @@
             <li><a href="#aboutus">About Us</a></li>
             <li><a href="#services">Our Services</a></li>
             <li><a href="#planes">Our Planes</a></li>
-            <li><a href="terms.html" target="_blank">Terms  & Conditions</a></li>
+            <li><a href="terms.html" target="_blank">Terms & Conditions</a></li>
             <li><a href="privacypolicy.html" target="_blank">Privacy Policy</a></li>
             <li><a href="https://www.gov.je/weather/" target="_blank">Jersey Weather</a></li>
             <li><a href="https://www.gov.je/weather/guernsey-forecast/" target="_blank">Guernsey Weather</a></li>
@@ -1297,7 +1313,12 @@
 
   <!-- Main JS File -->
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://unpkg.com/i18next/dist/umd/i18next.min.js"></script>
+  <script
+    src="https://unpkg.com/i18next-browser-languagedetector/dist/umd/i18nextBrowserLanguageDetector.min.js"></script>
+  <script src="https://unpkg.com/i18next-http-backend/i18nextHttpBackend.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="locales/translations.js"></script>
 </body>
 
 </html>

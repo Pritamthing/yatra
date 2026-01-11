@@ -1,5 +1,6 @@
 /** main JS file */
-
+// List of supported languages in your site
+const SUPPORTED_LANGUAGES = ["en", "fr", "ar"];
 (function () {
   "use strict";
 
@@ -179,7 +180,7 @@
       const bottom = top + section.offsetHeight;
 
       if (scrollPosition >= top && scrollPosition <= bottom) {
-        navmenulinks.forEach(l => l.classList.remove("active"));
+        navmenulinks.forEach((l) => l.classList.remove("active"));
         navmenulink.classList.add("active");
       } else {
         navmenulink.classList.remove("active");
@@ -394,4 +395,137 @@ function handleBBCNewsClick(elementId, redirectUrl) {
   } else {
     console.error(`Element with ID "${elementId}" not found.`);
   }
+}
+
+// i18next initialization and language handling
+document.addEventListener("DOMContentLoaded", async function () {
+  const lng = await resolveLanguage();
+  fetch("translations.csv")
+    .then((res) => res.text())
+    .then((csv) => {
+      const translations = csvToJson(csv);
+      const resources = convertToI18next(translations);
+
+      console.log("i18next resources loaded:", resources);
+
+      // Initialize i18next AFTER resources are ready
+      i18next.init(
+        {
+          lng: lng, // Default language
+          debug: false,
+          keySeparator: false, // dots are part of keys
+          resources: resources,
+        },
+        function (err, t) {
+          if (err) console.error("i18next init error:", err);
+          updateContent();
+        }
+      );
+
+      function updateContent() {
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          el.innerHTML = i18next.t(key);
+        });
+      }
+
+      // Language switch function
+      window.changeLanguage = function (lng) {
+        i18next.changeLanguage(lng, () => {
+          console.log("Language changed to:", lng);
+          updateContent();
+          saveLanguage(lng);
+          document.documentElement.lang = lng;
+        });
+      };
+    })
+    .catch((err) => console.error("CSV load error:", err));
+});
+
+// Convert CSV to JSON
+function csvToJson(csv) {
+  const lines = csv.trim().split("\n").filter(Boolean);
+  const headers = lines[0].split(",").map((h) => h.trim());
+  console.log("CSV Headers:", headers);
+
+  const result = {};
+
+  for (let i = 1; i < lines.length; i++) {
+    const row = lines[i].split(",");
+    const key = row[0].trim();
+
+    const obj = {};
+    for (let j = 1; j < headers.length; j++) {
+      obj[headers[j]] = row[j] ? row[j].trim() : "";
+    }
+
+    result[key] = obj;
+  }
+
+  return result;
+}
+
+// Convert flat JSON to i18next resources format
+function convertToI18next(flat) {
+  const resources = {
+    en: { translation: {} },
+    fr: { translation: {} },
+    ar: { translation: {} },
+  };
+
+  Object.keys(flat).forEach((key) => {
+    const item = flat[key];
+
+    resources.en.translation[key] = item["UK English"] || "";
+    resources.fr.translation[key] = item["French"] || "";
+    resources.ar.translation[key] = item["Arabic"] || "";
+  });
+
+  return resources;
+}
+
+// Get saved preference if exists
+function getSavedLanguage() {
+  return localStorage.getItem("site_language");
+}
+
+// Save language preference
+function saveLanguage(lng) {
+  localStorage.setItem("site_language", lng);
+}
+
+// Get country by IP and map to language
+async function detectLanguageByIP() {
+  try {
+    const res = await fetch("https://ipwho.is/");
+    const data = await res.json();
+
+    const countryCode = (data.country_code || "").toUpperCase();
+
+    if (SUPPORTED_LANGUAGES.includes(countryCode)) {
+      return countryCode;
+    }
+  } catch (e) {
+    console.warn("IP detection failed", e);
+  }
+
+  return "en"; // default fallback to 'en'
+}
+
+// ⭐ Main language resolver
+async function resolveLanguage() {
+  // 1) preference exists? yes, use it else continue
+  const saved = getSavedLanguage();
+  if (saved && SUPPORTED_LANGUAGES.includes(saved)) {
+    return saved;
+  }
+
+  // 2) detect from IP address of the user
+  const detected = await detectLanguageByIP();
+  if (detected) {
+    return detected;
+  }
+
+  // 3) fallback → English
+  return "en";
 }
